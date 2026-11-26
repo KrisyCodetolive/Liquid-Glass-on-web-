@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass Lab — 02 · Tab bar (WebGL)</title>
+<style>
+  *{box-sizing:border-box;margin:0}
+  :root{--bg:#0b0b0e;--fg:#f2f2f5;--soft:#8b8d99;--chip:rgba(255,255,255,.08);--line:rgba(255,255,255,.14)}
+  [data-theme="light"]{--bg:#f1f1f3;--fg:#16161b;--soft:#6b6d79;--chip:rgba(0,0,0,.05);--line:rgba(0,0,0,.12)}
+  html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:500 14px/1.4 "Inter","SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .hud{position:fixed;z-index:3;top:18px;left:20px;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+  .hud b{font-size:14px}
+  .hud span{font-size:12px;color:var(--soft)}
+  .hud-r{position:fixed;z-index:5;top:16px;right:18px;display:flex;gap:8px;font-size:12px}
+  .hud-r a,.hud-r button{appearance:none;font:inherit;color:var(--fg);text-decoration:none;cursor:pointer;padding:7px 12px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+  .hud-r a:focus-visible,.hud-r button:focus-visible{outline:2px solid var(--fg)}
+  .caption{position:fixed;z-index:3;left:0;right:0;pointer-events:none;text-align:center;font-weight:600;font-size:14px;color:var(--soft);transition:opacity .45s}
+  /* Couche d'accessibilité : vrais boutons (clavier, lecteur d'écran), invisibles, posés sur la scène WebGL */
+  .tabs{position:fixed;z-index:4;display:flex}
+  button.hit{appearance:none;border:0;background:transparent;cursor:pointer;color:transparent;border-radius:999px;-webkit-tap-highlight-color:transparent}
+  .tabs button{flex:1}
+  .hit:focus-visible{outline:2px solid var(--fg);outline-offset:-4px}
+  .extra{position:fixed;z-index:6}
+  .menu{position:fixed;z-index:6;display:flex;flex-direction:column;visibility:hidden;pointer-events:none}
+  .menu.open{visibility:visible;pointer-events:auto}
+  .menu button{height:44px;border-radius:14px}
+  .fail{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px}
+  .nogl .fail{display:grid}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div class="hud"><b>Liquid Glass Lab</b><span>02 — Tab bar · WebGL2</span></div>
+<div class="hud-r"><button id="theme" type="button" aria-label="Changer de thème">◐ Thème</button><a href="index.html">← 01 Stack</a></div>
+<div class="caption" id="caption" aria-live="polite"></div>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Navigation">
+  <button class="hit" role="tab" aria-label="Calendrier"></button>
+  <button class="hit" role="tab" aria-label="Messages"></button>
+  <button class="hit" role="tab" aria-label="Contacts"></button>
+  <button class="hit" role="tab" aria-label="Fichiers"></button>
+</nav>
+<button class="hit extra" id="extra" aria-label="Créer" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"></button>
+<div class="menu" id="menu" role="menu" aria-label="Créer">
+  <button class="hit" role="menuitem">Nouvelle note</button>
+  <button class="hit" role="menuitem">Photo</button>
+  <button class="hit" role="menuitem">Fichier</button>
+</div>
+
+<div class="fail"><p>WebGL2 n'est pas disponible dans ce navigateur.<br>Cette expérience en a besoin pour calculer la réfraction.</p></div>
+
+<script src="tabbar.js"></script>
+</body>
+</html>

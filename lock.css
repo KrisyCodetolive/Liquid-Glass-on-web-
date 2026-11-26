@@ -1,0 +1,114 @@
+/* ============================================================
+   Liquid Glass Lab — 04 · Écran d'accueil (lock screen)
+   Même matériau, même interrupteur, mêmes icônes que le tableau de bord (dashboard.css) ; ce fichier ne contient que la mise en page propre à cet écran.
+   ============================================================ */
+body.lock{min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+
+/* ---------- En-tête ---------- */
+.lk-head{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px 44px 0}
+.lk-logo{display:flex;align-items:center;font-weight:800;font-size:20px;letter-spacing:-.035em;line-height:1;color:var(--fg);text-decoration:none}
+.lk-logo b{font-weight:750}
+.lk-logo span{margin-left:3px;padding:3px 7px;border-radius:7px;background:var(--blue);color:#fff;font-weight:750}
+.lk-logo:focus-visible{outline:2px solid var(--fg);outline-offset:6px;border-radius:8px}
+.lk-tools{margin:0}
+.lk-tools .who b{font-size:12.5px;letter-spacing:.04em}
+
+/* ---------- Grille à trois colonnes ---------- */
+.lk-grid{position:relative;z-index:5;flex:1;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr) minmax(300px,380px);gap:40px;padding:28px 44px 120px;align-items:stretch}
+
+/* panneaux latéraux : verre fin, comme les cartes du tableau de bord */
+.lk-panel{--r:36px;--rim:.22;display:flex;flex-direction:column;min-height:540px;background:var(--card)}
+.lk-ph{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line);min-height:68px}
+.lk-ph h2{font-size:11.5px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
+.lk-ph > .ic{color:var(--faint)}
+.lk-ph > .ic svg{width:20px;height:20px}
+.lk-body{flex:1;padding:16px}
+
+.lk-empty{display:grid;justify-items:center;gap:12px;padding:44px 0;color:var(--faint);font-size:13px}
+.lk-empty .ic,.lk-empty .ic svg{width:38px;height:38px}
+.lk-empty .ic{opacity:.6}
+
+.lk-pr{display:flex;align-items:center;gap:12px}
+.lk-new{--r:999px;--bl:4px;--rim:.6;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px 0 11px;font-size:12.5px;font-weight:600;color:#fff;
+  background:var(--blue);border-color:rgba(255,255,255,.18);transition:transform .4s var(--spring),background .15s}
+.lk-new .ic,.lk-new .ic svg{width:16px;height:16px}
+.lk-new:hover{transform:translateY(-1px) scale(1.05);background:#4a86ff}.lk-new:active{transform:scale(.93);transition-duration:.1s}
+.lk-tx{font-size:12px;color:var(--faint);font-feature-settings:"tnum" 1}
+
+/* ligne d'application */
+.lk-app{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;border-radius:26px;background:var(--tint1);border:1px solid var(--line);color:var(--fg);text-decoration:none;
+  transition:transform .45s var(--spring),background .15s}
+.lk-app:hover{background:var(--tint2);transform:translateX(4px)}
+.lk-app:active{transform:scale(.97);transition-duration:.1s}
+.lk-app:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.lk-app > b{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.lk-stat{margin-left:auto;display:grid;justify-items:end;line-height:1.25}
+.lk-stat b{font-size:13px;font-weight:650;font-feature-settings:"tnum" 1}
+.lk-stat small{font-size:11px;color:var(--faint);font-weight:500}
+.lk-stat b small{font-size:10px}
+.lk-app .chev{color:var(--faint);font-size:22px;line-height:1;font-style:normal}
+.lk-app .av{width:38px;height:38px}
+
+/* ---------- Centre : la capsule du volume collecté ---------- */
+.lk-hero{position:relative;display:grid;place-items:center;min-width:0}
+.lk-halo{position:absolute;width:min(78vh,720px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(70,120,255,.2),rgba(70,120,255,.06) 42%,rgba(70,120,255,0) 68%)}
+[data-theme="light"] .lk-halo{background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,.35) 45%,rgba(255,255,255,0) 68%)}
+.lk-cap{--r:48px;--bl:14px;--rim:.5;position:relative;display:grid;justify-items:center;gap:8px;min-width:min(420px,100%);padding:30px 48px 28px;text-align:center;will-change:transform;
+  transition:transform .5s var(--out)}
+.lk-live{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 13px 0 11px;border-radius:999px;background:var(--tint2);border:1px solid var(--line);
+  font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--soft)}
+.lk-live i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.lk-big{margin-top:10px;font-size:clamp(76px,9.5vw,124px);font-weight:500;letter-spacing:-.065em;line-height:1;font-feature-settings:"tnum" 1;
+  white-space:nowrap}
+.lk-big small{margin-left:.14em;font-size:.36em;font-weight:500;letter-spacing:0;color:var(--soft)}
+.lk-sub{font-size:13px;color:var(--soft);letter-spacing:.02em}
+.lk-chip{--r:999px;--bl:6px;--rim:.5;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 14px;margin-top:10px;font-size:13px;font-weight:550;color:var(--soft)}
+.lk-chip .ic,.lk-chip .ic svg{width:20px;height:20px}
+.lk-chip b{color:var(--blue);font-weight:700;font-size:15px;font-feature-settings:"tnum" 1}
+
+/* ---------- Pied ---------- */
+.lk-foot{position:fixed;left:44px;bottom:26px;z-index:6;font-size:11px;font-weight:550;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.lk-keys{position:fixed;left:0;right:0;bottom:24px;margin:auto;width:max-content;z-index:6;--r:999px;--bl:10px;--rim:.6;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 20px 0 24px;
+  font-size:12px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);transition:transform .45s var(--spring),color .15s}
+.lk-keys:hover{color:var(--fg-strong);transform:translateY(-2px) scale(1.03)}.lk-keys:active{transform:scale(.95);transition-duration:.1s}
+.lk-keys .ic,.lk-keys .ic svg{width:18px;height:18px}
+.lk-keys:hover .ic{animation:nudge .7s var(--spring)}
+@keyframes nudge{40%{transform:translateY(4px)}}
+
+/* ---------- Entrée en scène ---------- */
+.intro .lk-head,.intro .lk-panel,.intro .lk-cap,.intro .lk-keys,.intro .lk-foot{animation:pop .65s var(--spring) backwards;animation-delay:calc(var(--i,0) * 80ms)}
+.intro .lk-keys{animation-name:popkeys}
+@keyframes popkeys{from{opacity:0;transform:translateY(20px) scale(.94)}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .lk-grid{grid-template-columns:1fr;gap:24px;padding:22px 20px 130px}
+  .lk-head{padding:20px 20px 0}
+  .lk-panel{min-height:0}
+  .lk-halo{display:none}
+  .lk-hero{order:-1}
+  .lk-foot{left:20px;bottom:84px}
+}
+@media (max-width:560px){.lk-tools .who{display:none}.lk-big{font-size:72px}.lk-cap{padding:26px 28px}}
+
+/* icônes dessinées en traits nets (le « + » et la flèche) */
+.lk-new svg,.lk-keys svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lk-keys svg{width:17px;height:17px}
+.lk-keys:hover svg{animation:nudge .7s var(--spring)}
+
+/* ---------- Étape 14 : tag LIVE sans point, liste d'apps, création d'une application ---------- */
+.lk-live{padding:0 14px}
+.lk-list{display:grid;gap:10px}
+.lk-app .appic{width:40px;height:40px}
+.lk-pop{padding:18px 18px 16px;width:min(92vw,340px)}
+.lk-pop input{width:100%;height:46px;margin:2px 0 14px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--tint1);color:var(--fg);font:inherit;font-size:14px;outline:0}
+.lk-pop input::placeholder{color:var(--faint)}
+.lk-pop input:focus{background:var(--tint2);border-color:var(--blue)}
+.lk-pop-a{display:flex;justify-content:flex-end;gap:8px}
+.lk-pop-a button{height:40px;padding:0 18px;border-radius:999px;font-size:13px;font-weight:600;color:var(--soft);transition:transform .4s var(--spring),background .15s,color .15s}
+.lk-pop-a button:hover{color:var(--fg-strong);background:var(--tint2)}.lk-pop-a button:active{transform:scale(.93);transition-duration:.1s}
+.lk-pop-a .go{background:var(--blue);color:#fff}.lk-pop-a .go:hover{background:#4a86ff;color:#fff}
+
+.lk-app .av{width:42px;height:42px}
+.lk-tools .av{width:36px;height:36px}

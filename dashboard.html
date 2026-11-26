@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass Lab — 03 · Tableau de bord</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs id="lg-defs"></defs>
+  </svg>
+
+<!-- Navigation : 5 destinations -->
+<aside class="side glass" data-glass="panel" style="--r:42px">
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <i class="nav-hover" aria-hidden="true"></i>
+    <i class="nav-thumb glass" data-glass="pill" aria-hidden="true"></i>
+    <button class="nav-i is-active" data-label="Tableau de bord" aria-label="Tableau de bord" aria-current="page"><i data-icon="Home"></i></button>
+    <button class="nav-i" data-label="Transactions" aria-label="Transactions"><i data-icon="Swap"></i></button>
+    <button class="nav-i" data-label="Retraits" aria-label="Retraits"><i data-icon="Wallet"></i></button>
+    <button class="nav-i" data-label="Développeurs" aria-label="Développeurs : clés API"><i data-icon="Password"></i></button>
+    <button class="nav-i" data-label="Paramètres" aria-label="Paramètres"><i data-icon="Setting"></i></button>
+    
+  </nav>
+  
+</aside>
+
+<main class="main">
+
+  <!-- Barre du haut : titre · recherche · thème · notifications · compte -->
+  <header class="top">
+    <div class="ttl">
+      <h1>Overview <em class="live">LIVE</em></h1>
+      <small>Mode Production (Live)</small>
+    </div>
+    <label class="search glass" data-glass="pill">
+      <i data-icon="Search"></i>
+      <input id="q" type="search" placeholder="Rechercher ou agir…" aria-label="Rechercher une transaction" autocomplete="off">
+      <kbd>Ctrl K</kbd>
+    </label>
+    <div class="tools">
+      <button class="edit-btn glass" id="edit-btn" data-glass="pill" aria-pressed="false"><i data-icon="Category"></i><span>Personnaliser</span></button>
+      
+      <button class="tsw" id="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Thème sombre (activer le clair)">
+      <span class="tsw-track"><span class="tsw-label"><span class="l-dark">Sombre</span><span class="l-light">Clair</span></span></span>
+      <i class="tsw-slot" data-t="light" aria-hidden="true"></i>
+      <i class="tsw-slot" data-t="dark" aria-hidden="true"></i>
+      <i class="seg-hover" aria-hidden="true"></i>
+      <i class="tsw-knob glass" data-glass="knob" aria-hidden="true">
+        <svg class="k-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7"/></svg>
+        <svg class="k-moon" viewBox="0 0 24 24"><path d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.2 8.2 0 1 0 10.4 10.4Z"/></svg>
+      </i>
+    </button>
+      <button class="round glass" id="bell" data-glass="pill" aria-label="Notifications"><i data-icon="Notification"></i></button>
+      <button class="acct glass" id="acct" data-glass="pill" aria-label="Compte Ciné2Babi">
+        <span class="av" aria-hidden="true"><i data-icon="App"></i></span>
+        <span class="who"><b>Ciné2Babi</b><small>Application</small></span>
+        <i class="chev" aria-hidden="true">⌄</i>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Colonne gauche : la carte (tous les chiffres clés), puis les actions juste en dessous -->
+    <div class="col" id="col-a" data-col="a">
+      <div class="wwrap widget" id="wwrap" data-id="wallet" data-title="Carte Genius Pay" data-hint="Solde, collecté et en attente">
+        <!-- La carte Genius Pay : un objet à part, au format carte, qui porte les chiffres clés -->
+        <article class="card glass wallet" id="wallet" data-glass="panel" tabindex="0" role="group" aria-roledescription="carte retournable" aria-label="Carte Genius Pay : solde disponible 0 XOF, collecté 0 XOF, 10 transactions en attente. Entrée pour afficher le code marchand.">
+          <div class="flow" aria-hidden="true"></div>
+          <div class="c-top">
+            <div><small>GeniusPay</small><div class="t2">Wallet Card</div></div>
+            <div class="logo"><b>Genius</b><span>Pay</span></div>
+          </div>
+          <svg class="chip" viewBox="0 0 46 36" aria-hidden="true">
+            <defs><linearGradient id="chipg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0e9d6"/><stop offset="1" stop-color="#c3b995"/></linearGradient></defs>
+            <rect x=".5" y=".5" width="45" height="35" rx="7" fill="url(#chipg)" stroke="rgba(0,0,0,.3)"/>
+            <path d="M1 11.5h10.5l4-4h14l4 4H45M1 24.5h10.5l4 4h14l4-4H45M11.5 11.5v13M34.5 11.5v13M15.5 7.5V.8M30.5 7.5V.8M15.5 28.5v6.7M30.5 28.5v6.7M11.5 18H1M34.5 18H45" fill="none" stroke="#6a6045" stroke-width=".9" opacity=".75" stroke-linejoin="round"/>
+          </svg>
+          <div class="c-main">
+            <small>Solde disponible</small>
+            <p class="big">0<i>XOF</i></p>
+          </div>
+          <div class="c-stats">
+            <div><small>Collecté ce mois</small><p>0 <i>XOF</i></p></div>
+            <div><small>En attente</small><p id="k-pend">10 <i>transactions</i></p></div>
+            <div class="last" id="k-last">···· 4248</div>
+          </div>
+          <!-- face arrière : code marchand -->
+          <div class="c-back" aria-hidden="true">
+            <div class="cb-top"><small>Code marchand</small><div class="logo"><b>Genius</b><span>Pay</span></div></div>
+            <div class="cb-mid">
+              <div class="cb-code" id="mcode">GP-7K42-QX9M</div>
+              <p class="cb-help">Communique ce code pour recevoir des paiements.</p>
+            </div>
+            <div class="cb-actions">
+              <button type="button" class="cb-copy glass" id="copy-code" data-glass="pill">Copier le code</button>
+              <button type="button" class="cb-flip">Retourner</button>
+            </div>
+          </div>
+        </article>
+        <!-- frère de la carte (pas enfant) : son verre voit tout ce qui est dessous -->
+        <i class="lens glass" id="lens" data-glass="lens" aria-hidden="true"></i>
+      </div>
+
+      <section class="card glass actions widget" data-glass="panel" data-id="actions" data-title="Actions rapides" data-hint="Retirer, clés API, documentation" aria-label="Actions rapides">
+        <small class="lab">Actions rapides</small>
+        <div class="acts" id="acts"></div>
+      </section>
+    </div>
+
+    <!-- Colonne droite : volume, transactions -->
+    <div class="col" id="col-b" data-col="b">
+      <article class="card glass volume widget" data-glass="panel" data-id="volume" data-title="Volume encaissé" data-hint="Courbe par semaine, mois ou année" aria-labelledby="vol-t">
+        <header class="card-h">
+          <div><h2 id="vol-t">Volume encaissé</h2><small class="soft">Tendance sur la période</small></div>
+          <div class="seg glass" data-glass="pill" id="seg" role="group" aria-label="Période">
+            <i class="seg-hover" aria-hidden="true"></i>
+            <i class="seg-thumb glass" data-glass="pill" aria-hidden="true"></i>
+            <button type="button" data-p="week" aria-pressed="false">Semaine</button>
+            <button type="button" data-p="month" aria-pressed="true">Mois</button>
+            <button type="button" data-p="year" aria-pressed="false">Année</button>
+          </div>
+        </header>
+        <div class="curves">
+          <div class="chips" id="chips" role="group" aria-label="Courbes affichées">
+            <button type="button" class="vchip" data-c="vol" aria-pressed="true"><i></i>Volume</button>
+            <button type="button" class="vchip" data-c="pend" aria-pressed="false"><i></i>En attente</button>
+            <button type="button" class="vchip" data-c="tx" aria-pressed="false"><i></i>Transactions</button>
+          </div>
+          <div class="plot" id="plot" tabindex="0" role="group" aria-label="Courbes de tendance. Flèches gauche et droite pour suivre les points.">
+            <svg id="plot-svg" aria-hidden="true"></svg>
+            <div class="pcard" id="tip" aria-hidden="true"></div>
+          </div>
+          <div class="xl" id="xl"></div>
+        </div>
+      </article>
+
+      <article class="card glass widget" data-glass="panel" data-id="tx" data-title="Dernières transactions" data-hint="Les plus récentes d'abord" aria-labelledby="tx-t">
+        <header class="card-h">
+          <h2 id="tx-t">Dernières transactions</h2>
+          <button class="link" data-msg="Toutes les transactions">Tout voir</button>
+        </header>
+        <ul class="tx" id="tx">
+          <li><span class="t"><b>STUDY-625c1874eb2e</b><small>18/11 · 08:45</small></span><span class="amt"><b>1 000 XOF</b><em class="st">En attente</em></span></li>
+          <li><span class="t"><b>STUDY-487868661f4a</b><small>18/11 · 03:18</small></span><span class="amt"><b>1 000 XOF</b><em class="st">En attente</em></span></li>
+          <li><span class="t"><b>STUDY-1ac76a1c8a03</b><small>18/11 · 02:57</small></span><span class="amt"><b>1 000 XOF</b><em class="st">En attente</em></span></li>
+        </ul>
+        <p class="none" id="none" hidden>Aucune transaction ne correspond.</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- Réglages du laboratoire (hors interface produit) -->
+  <footer class="foot">
+    <div class="labctl" id="lab" aria-hidden="true" inert>
+      <div class="mode glass" data-glass="pill" id="mode" role="group" aria-label="Mode de rendu">
+        <i class="seg-hover" aria-hidden="true"></i>
+        <i class="seg-thumb glass" data-glass="pill" aria-hidden="true"></i>
+        <button type="button" data-m="svg" aria-pressed="true">Réfraction</button>
+        <button type="button" data-m="css" aria-pressed="false">CSS seul</button>
+      </div>
+      <div class="fontpick glass" data-glass="pill" role="group" aria-label="Police de caractères">
+        <button type="button" id="fp-prev" aria-label="Police précédente">‹</button>
+        <span id="fp-name" aria-live="polite">Manrope</span>
+        <button type="button" id="fp-next" aria-label="Police suivante">›</button>
+      </div>
+    </div>
+    <p class="credit">Maquette de laboratoire · icônes Iconly (Bulk), CC BY 4.0 · touche <kbd>L</kbd> : réglages du labo</p>
+  </footer>
+</main>
+
+
+
+<div class="qa-pop glass" id="qa-pop" data-glass="panel" role="dialog" aria-label="Actions rapides disponibles" inert></div>
+
+<!-- Mode « Personnaliser » : ajouter, retirer, déplacer -->
+<div class="tray glass" id="tray" data-glass="panel" role="dialog" aria-label="Ajouter un widget" inert></div>
+<div class="editbar glass" id="editbar" data-glass="pill" role="toolbar" aria-label="Personnalisation du tableau de bord" inert>
+  <button type="button" id="add-w"><b>+</b> Ajouter</button>
+  <button type="button" id="reset-w">Réinitialiser</button>
+  <button type="button" id="done-w" class="done">Terminer</button>
+</div>
+
+<div class="toast glass" data-glass="pill" id="toast" role="status" aria-live="polite"></div>
+
+<script src="icons.js"></script>
+<script src="apps.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

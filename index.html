@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass Lab — 01 · Stack</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Défs SVG : les filtres de réfraction y sont injectés par app.js -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lg-defs"></defs></svg>
+
+<!-- Fond : sobre, mais avec de la structure (grille + halo) sinon la réfraction est invisible -->
+<div class="scene" aria-hidden="true"><div class="halo"></div><div class="grid"></div></div>
+
+<div class="glass seg" data-glass="seg" role="group" aria-label="Mode de rendu" title="Comparer le rendu">
+  <i class="thumb"></i>
+  <button type="button" data-mode="svg" aria-pressed="true">Réfraction</button>
+  <button type="button" data-mode="css" aria-pressed="false">CSS seul</button>
+</div>
+
+<main class="stage">
+  <ul class="list top" id="list-top" aria-live="polite"></ul>
+  <ul class="list bottom" id="list-bottom" aria-live="polite"></ul>
+</main>
+
+<button class="glass fab" id="fab" data-glass="fab" aria-label="Ajouter un élément" aria-haspopup="dialog">
+  <span class="plus"></span>
+</button>
+
+<div class="scrim" id="scrim"></div>
+<form class="glass modal" id="modal" data-glass="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-hidden="true" autocomplete="off" inert>
+  <h2 id="m-title">Nouvel élément</h2>
+  <label class="field">
+    <span>Quoi ?</span>
+    <input id="m-input" type="text" maxlength="60" placeholder="Une idée, une tâche, une note…" required>
+  </label>
+  <div class="field">
+    <span>Teinte</span>
+    <div class="tints" id="tints" role="radiogroup" aria-label="Teinte"></div>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn ghost" id="m-cancel">Annuler</button>
+    <button type="submit" class="btn solid">Ajouter</button>
+  </div>
+</form>
+
+<script src="app.js"></script>
+</body>
+</html>

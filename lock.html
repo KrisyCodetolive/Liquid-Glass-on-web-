@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass Lab — 04 · Écran d'accueil (lock screen)</title>
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="lock.css">
+</head>
+<body class="lock">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs id="lg-defs"></defs>
+  </svg>
+
+<header class="lk-head">
+  <a class="lk-logo" href="lock.html" aria-label="Genius Pay"><b>Genius</b><span>Pay</span></a>
+
+  <div class="lk-tools tools">
+    <button class="tsw" id="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Thème sombre (activer le clair)">
+      <span class="tsw-track"><span class="tsw-label"><span class="l-dark">Sombre</span><span class="l-light">Clair</span></span></span>
+      <i class="tsw-slot" data-t="light" aria-hidden="true"></i>
+      <i class="tsw-slot" data-t="dark" aria-hidden="true"></i>
+      <i class="seg-hover" aria-hidden="true"></i>
+      <i class="tsw-knob glass" data-glass="knob" aria-hidden="true">
+        <svg class="k-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7"/></svg>
+        <svg class="k-moon" viewBox="0 0 24 24"><path d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.2 8.2 0 1 0 10.4 10.4Z"/></svg>
+      </i>
+    </button>
+    <button class="acct glass" id="acct" data-glass="pill" aria-label="Compte Koumé">
+      <span class="av" aria-hidden="true"><i data-icon="User"></i></span>
+      <span class="who"><b>KOUME</b><small>Compte</small></span>
+      <i class="chev" aria-hidden="true">›</i>
+    </button>
+  </div>
+</header>
+
+<main class="lk-grid">
+
+  <!-- Notifications -->
+  <section class="lk-panel glass" data-glass="panel" aria-labelledby="n-t">
+    <header class="lk-ph"><h2 id="n-t">Notifications</h2><i data-icon="Notification"></i></header>
+    <div class="lk-body">
+      <div class="lk-empty"><i data-icon="Notification"></i><p>Aucune notification</p></div>
+    </div>
+  </section>
+
+  <!-- Au centre : le volume collecté (somme des applications) -->
+  <section class="lk-hero" aria-label="Volume collecté">
+    <div class="lk-halo" aria-hidden="true"></div>
+    <article class="lk-cap glass" data-glass="panel">
+      <span class="lk-live">LIVE</span>
+      <p class="lk-big" id="vol">0<small>XOF</small></p>
+      <p class="lk-sub">Volume collecté</p>
+      <span class="lk-chip glass" data-glass="pill"><i data-icon="TickSquare"></i><span>Tx réussies</span><b id="ok">0</b></span>
+    </article>
+  </section>
+
+  <!-- Top apps : un clic ouvre le tableau de bord de l'application -->
+  <section class="lk-panel glass" data-glass="panel" aria-labelledby="a-t">
+    <header class="lk-ph">
+      <h2 id="a-t">Top apps</h2>
+      <div class="lk-pr"><button class="lk-new glass" id="new-btn" data-glass="pill" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nouvelle</button><span class="lk-tx" id="txcount">0 tx</span></div>
+    </header>
+    <div class="lk-body"><div class="lk-list" id="apps"></div></div>
+  </section>
+</main>
+
+<!-- Création d'une application -->
+<form class="qa-pop glass lk-pop" id="new-pop" data-glass="panel" role="dialog" aria-label="Nouvelle application" inert autocomplete="off">
+  <h3>Nouvelle application</h3>
+  <p class="qa-sub">Donne un nom à ton application.</p>
+  <input id="new-name" type="text" maxlength="30" placeholder="Nom de l'application" required>
+  <div class="lk-pop-a"><button type="button" id="new-cancel">Annuler</button><button type="submit" class="go">Créer</button></div>
+</form>
+
+<p class="lk-foot">Koume Moaye Chris Maneul</p>
+<button class="lk-keys glass" data-glass="pill" data-msg="Clés API">Obtenir vos clés API<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+
+<div class="toast glass" data-glass="pill" id="toast" role="status" aria-live="polite"></div>
+
+<script src="icons.js"></script>
+<script src="apps.js"></script>
+<script src="lock.js"></script>
+</body>
+</html>
